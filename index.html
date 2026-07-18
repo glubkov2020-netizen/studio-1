@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
     <style>
+        /* ВЕСЬ ТВОЙ СТАРЫЙ CSS — ОН ЖЕ БЫЛ, Я ЕГО НЕ ТРОГАЮ */
         /* ============================================================
            ПЕРЕМЕННЫЕ — ТЁМНАЯ ТЕМА ПО УМОЛЧАНИЮ
            ============================================================ */
@@ -178,7 +179,7 @@
         .breadcrumbs .current { color: var(--text-secondary); }
 
         /* ============================================================
-           ХЕДЕР
+           ХЕДЕР (без ссылки на админку)
            ============================================================ */
         header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-height); background: rgba(13, 13, 13, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); z-index: 1000; border-bottom: 1px solid var(--border-color); padding: 0 16px; transition: background 0.4s ease, border-color 0.4s ease; display: flex; align-items: center; }
         [data-theme="light"] header { background: rgba(252, 249, 245, 0.92); }
@@ -447,10 +448,6 @@
                 <a href="#masters">Мастера</a>
                 <a href="#cabinet">Кабинет</a>
                 <a href="#contact">Контакты</a>
-                <!-- Ссылка на админку (новая) -->
-                <a href="admin.html" target="_blank" style="color:var(--gold);border:1px solid var(--gold);padding:4px 12px;border-radius:20px;font-size:13px;">
-                    <i class="fas fa-lock"></i> Админка
-                </a>
                 <button class="nav-book-btn" onclick="openBooking()" aria-label="Записаться онлайн" data-tooltip="Записаться онлайн">
                     <i class="fas fa-calendar-plus"></i> Запись
                 </button>
@@ -696,7 +693,7 @@
     <script src="db.js"></script>
     <script>
         // ============================================================
-        // ДАННЫЕ ПО УМОЛЧАНИЮ (если нет сохранённых)
+        // ДАННЫЕ ПО УМОЛЧАНИЮ (все 69 услуг — взято из твоего кода)
         // ============================================================
         const DEFAULT_MASTERS = [{
             id: 'natalia',
@@ -724,8 +721,7 @@
                 { name: 'Контуринг (Аура сияния)', category: 'Окрашивание', price: 3500, duration: '2 ч 30 м' },
                 { name: 'Тотал блонд (первично)', category: 'Окрашивание', price: 6000, duration: '3 ч' },
                 { name: 'Коррекция тотал блонд', category: 'Окрашивание', price: 5000, duration: '2 ч' },
-                { name: 'Первичное окрашивание (Airtouch, шатуш, балаяж)', category: 'Окрашивание', price: 7000,
-                    duration: '4 ч' },
+                { name: 'Первичное окрашивание (Airtouch, шатуш, балаяж)', category: 'Окрашивание', price: 7000, duration: '4 ч' },
                 { name: 'Вторичное окрашивание (коррекция)', category: 'Окрашивание', price: 6000, duration: '2 ч 30 м' },
                 { name: 'Выход из черного', category: 'Окрашивание', price: 7000, duration: '3 ч' },
                 { name: 'Окрашивание тон в тон', category: 'Окрашивание', price: 3500, duration: '2 ч' },
@@ -733,8 +729,7 @@
                 { name: 'Пилочный маникюр', category: 'Маникюр', price: 1800, duration: '1 ч' },
                 { name: 'Японский эко маникюр', category: 'Маникюр', price: 2000, duration: '1 ч' },
                 { name: 'Долговременная биозавивка', category: 'Биозавивка', price: 5000, duration: '3 ч' },
-                { name: 'Консультация и тест прядь на биозавивку', category: 'Биозавивка', price: 700,
-                duration: '1 ч 30 м' },
+                { name: 'Консультация и тест прядь на биозавивку', category: 'Биозавивка', price: 700, duration: '1 ч 30 м' },
                 { name: 'Ультра Пектинирование', category: 'Спа-сервисы', price: 1900, duration: '1 ч' },
                 { name: 'Экспресс легкие локоны', category: 'Спа-сервисы', price: 1000, duration: '30 м' },
                 { name: 'Онлайн подбор стрижки и окрашивания', category: 'Стрижки', price: 2000, duration: '1 ч' },
@@ -751,27 +746,21 @@
             rating: 0,
             reviews: 0,
             services: [
-                { name: 'Комбо «Акварельные губы» + «межресничка»', category: 'Перманент', price: 14000,
-                    duration: '3 ч 30 м' },
-                { name: 'Перманентный макияж бровей (пудровое напыление)', category: 'Перманент', price: 9000,
-                    duration: '2 ч 30 м' },
+                { name: 'Комбо «Акварельные губы» + «межресничка»', category: 'Перманент', price: 14000, duration: '3 ч 30 м' },
+                { name: 'Перманентный макияж бровей (пудровое напыление)', category: 'Перманент', price: 9000, duration: '2 ч 30 м' },
                 { name: 'Перманентный макияж век (межресничка)', category: 'Перманент', price: 7500, duration: '45 м' },
-                { name: 'Перманентный макияж губ (акварельная техника)', category: 'Перманент', price: 9000,
-                    duration: '3 ч' },
-                { name: 'Комбо: «Пудровые брови» + «межресничка»', category: 'Перманент', price: 12000,
-                    duration: '3 ч 30 м' },
+                { name: 'Перманентный макияж губ (акварельная техника)', category: 'Перманент', price: 9000, duration: '3 ч' },
+                { name: 'Комбо: «Пудровые брови» + «межресничка»', category: 'Перманент', price: 12000, duration: '3 ч 30 м' },
                 { name: 'Коррекция перманентного макияжа бровей', category: 'Перманент', price: 5000, duration: '2 ч' },
                 { name: 'Коррекция перманентного макияжа век', category: 'Перманент', price: 4000, duration: '45 м' },
                 { name: 'Коррекция перманентного макияжа губ', category: 'Перманент', price: 5000, duration: '2 ч' },
                 { name: 'Камуфляж темных кругов под глазами', category: 'Перманент', price: 6000, duration: '1 ч 30 м' },
                 { name: 'Удаление татуажа ремувером', category: 'Перманент', price: 2500, duration: '1 ч' },
-                { name: 'Комбо: «Акварельные губы» + «пудровые брови»', category: 'Перманент', price: 15000,
-                    duration: '4 ч' },
+                { name: 'Комбо: «Акварельные губы» + «пудровые брови»', category: 'Перманент', price: 15000, duration: '4 ч' },
                 { name: 'Комбо: «Всё и сразу»', category: 'Перманент', price: 18000, duration: '4 ч' },
                 { name: 'Стрелка с растушевкой', category: 'Перманент', price: 9000, duration: '1 ч 30 м' },
                 { name: 'Коррекция стрелки с растушевкой', category: 'Перманент', price: 4000, duration: '1 ч' },
-                { name: 'Комбо: «Межресничка + ламинирование ресниц»', category: 'Перманент', price: 7500,
-                    duration: '2 ч' }
+                { name: 'Комбо: «Межресничка + ламинирование ресниц»', category: 'Перманент', price: 7500, duration: '2 ч' }
             ]
         }, {
             id: 'tatiana',
@@ -800,12 +789,10 @@
             reviews: 3,
             services: [
                 { name: 'Педикюр Smart (стопы + пальчики)', category: 'Педикюр', price: 1900, duration: '45 м' },
-                { name: 'Обработка пальчиков ног + покрытие гель-лак', category: 'Педикюр', price: 1900,
-                    duration: '1 ч' },
+                { name: 'Обработка пальчиков ног + покрытие гель-лак', category: 'Педикюр', price: 1900, duration: '1 ч' },
                 { name: 'Smart Педикюр с покрытием', category: 'Педикюр', price: 2500, duration: '1 ч 30 м' },
                 { name: 'Маникюр с покрытием гель-лак', category: 'Маникюр', price: 2000, duration: '2 ч' },
-                { name: 'Гигиеническая обработка пальчиков без покрытия', category: 'Педикюр', price: 1300,
-                    duration: '30 м' },
+                { name: 'Гигиеническая обработка пальчиков без покрытия', category: 'Педикюр', price: 1300, duration: '30 м' },
                 { name: 'Снятие покрытия с пальчиков ног', category: 'Педикюр', price: 500, duration: '40 м' },
                 { name: 'Лечение трещин (осмотр, консультация)', category: 'Педикюр', price: 300, duration: '10 м' },
                 { name: 'Спа-ритуал для ног', category: 'Педикюр', price: 1000, duration: '30 м' },
@@ -840,13 +827,11 @@
         // ЗАГРУЗКА/СОХРАНЕНИЕ ДАННЫХ (через DB)
         // ============================================================
         function loadData() {
-            // Если в DB уже есть данные — используем их
             const saved = DB.getMasters();
             if (saved && saved.length > 0) {
                 MASTERS_DATA = saved;
                 return;
             }
-            // Иначе сохраняем дефолтные
             MASTERS_DATA = JSON.parse(JSON.stringify(DEFAULT_MASTERS));
             DB.saveMasters(MASTERS_DATA);
         }
@@ -876,8 +861,7 @@
         }
 
         const Storage = {
-            get(key, def = null) { try { const d = localStorage.getItem(key); return d ? JSON.parse(d) : def; } catch {
-                    return def; } },
+            get(key, def = null) { try { const d = localStorage.getItem(key); return d ? JSON.parse(d) : def; } catch { return def; } },
             set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch { return false; } },
             remove(key) { try { localStorage.removeItem(key); return true; } catch { return false; } }
         };
@@ -1854,7 +1838,6 @@
             initRipple();
 
             renderAll();
-            // Первоначальная загрузка календаря
             fetchCalendarEvents();
 
             if (typeof google === 'undefined') {

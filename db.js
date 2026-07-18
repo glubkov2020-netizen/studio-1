@@ -111,7 +111,6 @@ const DB = {
         return year + '-' + month + '-' + day;
     },
 
-    // === МАСТЕРА ===
     getMasters() {
         return JSON.parse(localStorage.getItem(this.KEYS.MASTERS)) || [];
     },
@@ -125,7 +124,6 @@ const DB = {
         return masters.find(m => m.id === id);
     },
 
-    // === ЗАПИСИ ===
     getAppointments() {
         return JSON.parse(localStorage.getItem(this.KEYS.APPOINTMENTS)) || [];
     },
@@ -183,7 +181,6 @@ const DB = {
         return appointments.map(a => a.time);
     },
 
-    // === СТАТИСТИКА ===
     getStats() {
         const appointments = this.getAppointments();
         const today = this.formatDate(new Date());
@@ -199,7 +196,6 @@ const DB = {
         };
     },
 
-    // === ЭКСПОРТ/ИМПОРТ ===
     exportAll() {
         return {
             masters: this.getMasters(),

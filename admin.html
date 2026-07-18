@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
-    <div class="admin-app">
+    <div class="admin-app" id="adminApp">
+        <!-- Шапка -->
         <header class="admin-header">
             <div class="header-left">
                 <h1>🪞 Студия №1</h1>
@@ -26,6 +27,7 @@
             </div>
         </header>
 
+        <!-- Основной контент -->
         <div class="admin-body">
             <aside class="admin-sidebar">
                 <div class="sidebar-menu">
@@ -50,6 +52,7 @@
         </div>
     </div>
 
+    <!-- Модалка для редактирования -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal">
             <div class="modal-header">
@@ -57,6 +60,26 @@
                 <button class="modal-close" onclick="closeModal()">&times;</button>
             </div>
             <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Форма входа -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-modal">
+            <h2>🔐 Вход в админку</h2>
+            <p style="color:var(--text-muted);margin-bottom:20px;">Введите логин и пароль для доступа</p>
+            <form onsubmit="adminLogin(event)">
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" id="loginInput" value="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="passwordInput" value="studio2026" required>
+                </div>
+                <div style="color:#E74C3C;font-size:13px;display:none;" id="loginError">❌ Неверный логин или пароль</div>
+                <button type="submit" class="btn-submit">Войти</button>
+            </form>
         </div>
     </div>
 

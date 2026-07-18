@@ -1,10 +1,66 @@
-/* admin.css — полный файл, вставь его содержимое */
+/* admin.css — весь код, который был, плюс стили для логина */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Inter', sans-serif; background: #0D0D0D; color: #F0EBE6; min-height: 100vh; }
 
 .admin-app { display: flex; flex-direction: column; min-height: 100vh; }
 
+/* ===== LOGIN OVERLAY ===== */
+.login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.login-overlay.hidden { display: none; }
+
+.login-modal {
+    background: #1A1A1A;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 40px 32px;
+    max-width: 400px;
+    width: 100%;
+}
+.login-modal h2 { text-align: center; margin-bottom: 4px; color: #C9A96E; }
+.login-modal .form-group { margin-bottom: 16px; }
+.login-modal label { display: block; font-size: 13px; color: #8A8580; margin-bottom: 4px; }
+.login-modal input {
+    width: 100%;
+    padding: 10px 12px;
+    background: #0D0D0D;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: #F0EBE6;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+}
+.login-modal input:focus {
+    outline: none;
+    border-color: #C9A96E;
+}
+.login-modal .btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: #C9A96E;
+    color: #0D0D0D;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.login-modal .btn-submit:hover { background: #D4B87A; }
+
+/* ===== ОСТАЛЬНЫЕ СТИЛИ (как были) ===== */
 .admin-header {
     background: #161616;
     border-bottom: 1px solid rgba(201, 169, 110, 0.15);
@@ -125,10 +181,10 @@ body { font-family: 'Inter', sans-serif; background: #0D0D0D; color: #F0EBE6; mi
     font-size: 12px;
     font-weight: 500;
 }
-.status-pending { background: rgba(255, 152, 0, 0.15); color: #FFA726; }
-.status-confirmed { background: rgba(76, 175, 80, 0.15); color: #66BB6A; }
-.status-completed { background: rgba(33, 150, 243, 0.15); color: #42A5F5; }
-.status-cancelled { background: rgba(244, 67, 54, 0.15); color: #EF5350; }
+.status-ожидает { background: rgba(255, 152, 0, 0.15); color: #FFA726; }
+.status-подтверждено { background: rgba(76, 175, 80, 0.15); color: #66BB6A; }
+.status-выполнено { background: rgba(33, 150, 243, 0.15); color: #42A5F5; }
+.status-отменено { background: rgba(244, 67, 54, 0.15); color: #EF5350; }
 
 .btn-action {
     background: rgba(255,255,255,0.05);
@@ -288,4 +344,5 @@ body { font-family: 'Inter', sans-serif; background: #0D0D0D; color: #F0EBE6; mi
     .table-wrapper th, .table-wrapper td { padding: 8px 10px; }
     .actions-cell { flex-direction: column; gap: 4px; }
     .dashboard-stats { grid-template-columns: repeat(2, 1fr); }
+    .login-modal { margin: 16px; padding: 24px 20px; }
 }

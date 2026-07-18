@@ -1,8 +1,61 @@
-// admin.js — Логика админки
+// admin.js — логика админки
+
+// ===== ПРОВЕРКА ПАРОЛЯ =====
+let isLoggedIn = false;
+
+const ADMIN_CREDENTIALS = {
+    login: 'admin',
+    password: 'studio2026'
+};
+
+function checkAuth() {
+    // Если мы на странице админки и не залогинены — показываем форму входа
+    if (window.location.hash === '#/admin' && !isLoggedIn) {
+        document.getElementById('loginOverlay').classList.remove('hidden');
+        document.getElementById('adminApp').style.display = 'none';
+        return false;
+    }
+    // Если залогинены — показываем админку
+    if (isLoggedIn) {
+        document.getElementById('loginOverlay').classList.add('hidden');
+        document.getElementById('adminApp').style.display = 'flex';
+        return true;
+    }
+    // Если на главной — ничего не делаем
+    return true;
+}
+
+function adminLogin(e) {
+    e.preventDefault();
+    const login = document.getElementById('loginInput').value.trim();
+    const password = document.getElementById('passwordInput').value.trim();
+    const errorEl = document.getElementById('loginError');
+
+    if (login === ADMIN_CREDENTIALS.login && password === ADMIN_CREDENTIALS.password) {
+        isLoggedIn = true;
+        errorEl.style.display = 'none';
+        document.getElementById('loginOverlay').classList.add('hidden');
+        document.getElementById('adminApp').style.display = 'flex';
+        renderTab(currentTab || 'dashboard');
+        updateStats();
+    } else {
+        errorEl.style.display = 'block';
+    }
+}
+
+function logoutAdmin() {
+    if (confirm('Выйти из админки?')) {
+        isLoggedIn = false;
+        window.location.hash = '';
+        window.location.reload();
+    }
+}
+
+// ===== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК =====
 let currentTab = 'dashboard';
-let editingAppointmentId = null;
 
 function switchTab(tab) {
+    if (!isLoggedIn) { checkAuth(); return; }
     currentTab = tab;
     document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
     document.querySelector(`.menu-item[data-tab="${tab}"]`).classList.add('active');
@@ -10,6 +63,7 @@ function switchTab(tab) {
 }
 
 function renderTab(tab) {
+    if (!isLoggedIn) return;
     const container = document.getElementById('tabContent');
     switch(tab) {
         case 'dashboard': renderDashboard(container); break;
@@ -20,6 +74,7 @@ function renderTab(tab) {
     }
 }
 
+// ===== DASHBOARD =====
 function renderDashboard(container) {
     const stats = DB.getStats();
     const appointments = DB.getAppointments();
@@ -41,11 +96,12 @@ function renderDashboard(container) {
         <tbody>
             ${recent.map(a => {
                 const master = DB.getMaster(a.masterId);
+                const statusMap = { pending: 'Ожидает', confirmed: 'Подтверждено', completed: 'Выполнено', cancelled: 'Отменено' };
                 return `<tr>
                     <td>${a.clientName}</td>
                     <td>${a.serviceName} (${master ? master.name : '—'})</td>
                     <td>${a.date} ${a.time}</td>
-                    <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+                    <td><span class="status-badge status-${statusMap[a.status] || a.status}">${statusMap[a.status] || a.status}</span></td>
                 </tr>`;
             }).join('')}
             ${recent.length === 0 ? '<tr><td colspan="4" style="text-align:center;color:#8A8580;">Нет записей</td></tr>' : ''}
@@ -62,8 +118,10 @@ function updateStats() {
     document.getElementById('statToday').textContent = stats.today;
 }
 
+// ===== APPOINTMENTS =====
 function renderAppointments(container) {
     const appointments = DB.getAppointments();
+    const statusMap = { pending: 'Ожидает', confirmed: 'Подтверждено', completed: 'Выполнено', cancelled: 'Отменено' };
     
     let html = `
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
@@ -85,7 +143,7 @@ function renderAppointments(container) {
                         <td>${master ? master.name : '—'}</td>
                         <td>${a.date}</td>
                         <td>${a.time}</td>
-                        <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+                        <td><span class="status-badge status-${statusMap[a.status] || a.status}">${statusMap[a.status] || a.status}</span></td>
                         <td class="actions-cell">
                             <button class="btn-action success" onclick="updateStatus(${a.id}, 'confirmed')">✅</button>
                             <button class="btn-action success" onclick="updateStatus(${a.id}, 'completed')">✔️</button>
@@ -115,6 +173,7 @@ function deleteAppointment(id) {
     updateStats();
 }
 
+// ===== ДОБАВЛЕНИЕ ЗАПИСИ =====
 function openAddAppointmentModal() {
     const masters = DB.getMasters();
     const services = [];
@@ -201,6 +260,7 @@ function closeModal() {
     document.getElementById('modalOverlay').classList.remove('active');
 }
 
+// ===== MASTERS =====
 function renderMasters(container) {
     const masters = DB.getMasters();
     
@@ -336,6 +396,7 @@ function submitEditMaster(e, id) {
     alert('✅ Мастер обновлён!');
 }
 
+// ===== CALENDAR =====
 let calendarMonth = new Date().getMonth();
 let calendarYear = new Date().getFullYear();
 
@@ -401,6 +462,7 @@ function changeCalendarMonthTab(delta) {
 function showDayDetails(date) {
     const appointments = DB.getAppointments().filter(a => a.date === date);
     const container = document.getElementById('calendarDayDetails');
+    const statusMap = { pending: 'Ожидает', confirmed: 'Подтверждено', completed: 'Выполнено', cancelled: 'Отменено' };
     
     if (appointments.length === 0) {
         container.innerHTML = `<p style="color:#8A8580;">📭 Нет записей на ${date}</p>`;
@@ -416,7 +478,7 @@ function showDayDetails(date) {
                         <td>${a.clientName}</td>
                         <td>${a.serviceName}</td>
                         <td>${a.time}</td>
-                        <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+                        <td><span class="status-badge status-${statusMap[a.status] || a.status}">${statusMap[a.status] || a.status}</span></td>
                     </tr>
                 `).join('')}
             </tbody>
@@ -428,17 +490,38 @@ function getMonthName(month) {
     return ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][month];
 }
 
-function logoutAdmin() {
-    if (confirm('Выйти из админки?')) {
-        window.location.href = 'index.html';
-    }
-}
-
+// ===== ЗАКРЫТИЕ МОДАЛКИ =====
 document.getElementById('modalOverlay').addEventListener('click', function(e) {
     if (e.target === this) closeModal();
 });
 
+// ===== ИНИЦИАЛИЗАЦИЯ =====
 document.addEventListener('DOMContentLoaded', function() {
-    renderTab('dashboard');
-    updateStats();
+    // Проверяем хэш
+    if (window.location.hash === '#/admin') {
+        checkAuth();
+        if (isLoggedIn) {
+            renderTab('dashboard');
+            updateStats();
+        }
+    } else {
+        // Если не #/admin — показываем страницу входа, но не блокируем
+        document.getElementById('loginOverlay').classList.add('hidden');
+        document.getElementById('adminApp').style.display = 'flex';
+        renderTab('dashboard');
+        updateStats();
+    }
+
+    // Следим за изменением хэша
+    window.addEventListener('hashchange', function() {
+        if (window.location.hash === '#/admin') {
+            checkAuth();
+            if (isLoggedIn) {
+                renderTab(currentTab || 'dashboard');
+                updateStats();
+            }
+        } else {
+            // Если ушли с админки — ничего не делаем
+        }
+    });
 });
