@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка — Студия №1</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <div class="admin-app">
+        <header class="admin-header">
+            <div class="header-left">
+                <h1>🪞 Студия №1</h1>
+                <span class="badge">Админка</span>
+            </div>
+            <div class="header-right">
+                <div class="stats-compact">
+                    <span><i class="fas fa-calendar-check"></i> <span id="statTotal">0</span></span>
+                    <span><i class="fas fa-calendar-day"></i> <span id="statToday">0</span></span>
+                </div>
+                <button class="btn-header" onclick="location.reload()"><i class="fas fa-sync"></i></button>
+                <button class="btn-header" onclick="window.location.href='index.html'"><i class="fas fa-eye"></i> На сайт</button>
+                <button class="btn-header logout" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <div class="admin-body">
+            <aside class="admin-sidebar">
+                <div class="sidebar-menu">
+                    <button class="menu-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                        <i class="fas fa-chart-pie"></i> Дашборд
+                    </button>
+                    <button class="menu-item" data-tab="appointments" onclick="switchTab('appointments')">
+                        <i class="fas fa-calendar-alt"></i> Записи
+                    </button>
+                    <button class="menu-item" data-tab="masters" onclick="switchTab('masters')">
+                        <i class="fas fa-user-tie"></i> Мастера
+                    </button>
+                    <button class="menu-item" data-tab="calendar" onclick="switchTab('calendar')">
+                        <i class="fas fa-calendar-day"></i> Календарь
+                    </button>
+                </div>
+            </aside>
+
+            <main class="admin-main">
+                <div id="tabContent"></div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Редактирование</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
